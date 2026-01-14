@@ -1,0 +1,79 @@
+<div class="secure-payment" role="region" aria-labelledby="title">
+    <h2 id="title">Card Details</h2>
+
+    @if(successMessage) {
+        <h4 class="success" role="alert" aria-live="assertive">
+            {{ successMessage }}
+        </h4>
+    }
+    <div class="card-details">
+        <div class="card-details-field" [class.success]="cardState.number.complete" [class.error]="cardState.number.error">
+            <label for="cardNumber">Card Number</label>
+            <div id="card-number-element" class="stripe-input" #cardNumberEl></div>
+            <small class="error-text">{{ cardState.number.error }}</small>
+        </div>
+        <div class="row">
+            <div class="card-details-field" [class.success]="cardState.expiry.complete" [class.error]="cardState.expiry.error">
+                <label for="expiryDate">Expiry Date</label>
+                <div id="card-expiry-element" class="stripe-input" #cardExpiryEl></div>
+                <small class="error-text">{{ cardState.expiry.error }}</small>
+            </div>
+            <div class="card-details-field" [class.success]="cardState.cvv.complete" [class.error]="cardState.cvv.error">
+                <label for="cvv">CVV</label>
+                <div id="card-cvc-element" class="stripe-input" #cardCvvEl></div>
+                <small class="error-text">{{ cardState.cvv.error }}</small>
+            </div>
+        </div>
+        <div class="card-details-field full-width" 
+            [class.error]="addressErrors.street">
+            <label for="street">Street Address</label>
+            <input id="street" type="text" 
+                [(ngModel)]="address.street"
+                (input)="validateAddress()"
+                aria-required="true"  />
+            <small class="error-text">{{ addressErrors.street }}</small>
+        </div>
+        <div class="row">
+            <div class="card-details-field" 
+                [class.error]="addressErrors.city">
+                <label for="city">City</label>
+                <input id="city" type="text" 
+                    [(ngModel)]="address.city"
+                    (input)="validateAddress()"
+                    aria-required="true"  />
+                <small class="error-text">{{ addressErrors.city }}</small>
+            </div>
+            <div class="card-details-field" 
+                [class.error]="addressErrors.state">
+                <label for="state">State/Province</label>
+                <input id="state" type="text" 
+                    [(ngModel)]="address.state"
+                    (input)="validateAddress()"
+                    aria-required="true"  />
+                <small class="error-text">{{ addressErrors.state }}</small>
+            </div>
+            <div class="card-details-field" 
+                [class.error]="addressErrors.zipCode">
+                <label for="zipCode">Postal Code</label>
+                <input id="zipCode" type="text" 
+                    [(ngModel)]="address.zipCode"
+                    (input)="validateAddress()"
+                    aria-required="true"  />
+                <small class="error-text">{{ addressErrors.zipCode }}</small>
+            </div>
+        </div>
+        
+    </div>
+
+    @if(errorMessage) {
+        <div class="error" role="alert" aria-live="assertive">
+            {{ errorMessage }}
+        </div>
+    }
+
+    <button type="submit" class="submit-button" (click)="submitPayment()" 
+        [disabled]="!isFormValid || loading">
+        {{ loading? 'Processing..' : 'Pay Now'}}
+    </button>
+
+</div>
